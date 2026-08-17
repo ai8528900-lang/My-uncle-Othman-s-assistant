@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد عثمان 🧠</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- شاشة البداية -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <div class="logo-ring"></div>
+                <div class="logo-ring ring2"></div>
+                <span class="logo-icon">🧠</span>
+            </div>
+            <h1 class="splash-title">مساعد  عثمان</h1>
+            <p class="splash-subtitle">ذكاء اصطناعي ضخم للتسليك الشامل</p>
+            <div class="splash-loader">
+                <div class="loader-bar"></div>
+            </div>
+            <p class="splash-loading-text">جاري تحميل قاعدة البيانات الضخمة...</p>
+        </div>
+    </div>
+
+    <!-- الواجهة الرئيسية -->
+    <div id="main-app" class="hidden">
+
+        <!-- الشريط الجانبي -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <span>🧠</span>
+                    <h2>مساعد  عثمان</h2>
+                </div>
+                <button id="new-chat-btn" class="new-chat-btn">
+                    <span>+</span> محادثة جديدة
+                </button>
+            </div>
+
+            <div class="sidebar-search">
+                <input type="text" id="search-chats" placeholder="🔍 ابحث في المحادثات...">
+            </div>
+
+            <div class="sidebar-section-title">المحادثات الأخيرة</div>
+            <div id="chat-history" class="chat-history">
+                <!-- المحادثات تنحط هون ديناميكياً -->
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="storage-info">
+                    <div class="storage-bar">
+                        <div class="storage-fill" id="storage-fill"></div>
+                    </div>
+                    <span id="storage-text">التخزين: 0%</span>
+                </div>
+                <div class="sidebar-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="total-chats">0</span>
+                        <span class="stat-label">محادثة</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="total-messages">0</span>
+                        <span class="stat-label">رسالة</span>
+                    </div>
+                </div>
+                <button id="clear-all-btn" class="clear-all-btn">🗑️ مسح الكل</button>
+            </div>
+        </aside>
+
+        <!-- المنطقة الرئيسية -->
+        <main id="main-content">
+
+            <!-- الشريط العلوي -->
+            <header id="top-bar">
+                <button id="toggle-sidebar" class="toggle-btn">☰</button>
+                <div class="top-bar-center">
+                    <div class="ai-status">
+                        <span class="status-dot online"></span>
+                        <span>خالي عثمان متصل</span>
+                    </div>
+                </div>
+                <div class="top-bar-actions">
+                    <button id="theme-toggle" class="icon-btn" title="تبديل الوضع">🌙</button>
+                    <button id="voice-btn" class="icon-btn" title="إدخال صوتي">🎤</button>
+                </div>
+            </header>
+
+            <!-- منطقة المحادثة -->
+            <div id="chat-area">
+
+                <!-- رسالة الترحيب -->
+                <div id="welcome-screen">
+                    <div class="welcome-content">
+                        <div class="welcome-avatar">
+                            <div class="avatar-glow"></div>
+                            <span>🧠</span>
+                        </div>
+                        <h1>أهلاً وسهلاً! أنا مساعد عثمان 👋</h1>
+                        <p class="welcome-desc">
+                            ذكاء اصطناعي ضخم مصمم خصيصاً لتسليكك بأي شيء بدك إياه.
+                            <br>اسألني أي سؤال، ارفعلي صور، فيديوهات، ملفات... وأنا بالخدمة!
+                        </p>
+                        <div class="quick-actions">
+                            <button class="quick-btn" data-query="اشرحلي عن الذكاء الاصطناعي">
+                                <span class="quick-icon">🤖</span>
+                                <span>الذكاء الاصطناعي</span>
+                            </button>
+                            <button class="quick-btn" data-query="ساعدني بالبرمجة">
+                                <span class="quick-icon">💻</span>
+                                <span>البرمجة</span>
+                            </button>
+                            <button class="quick-btn" data-query="عندي مشكلة بالحياة">
+                                <span class="quick-icon">💡</span>
+                                <span>نصيحة حياتية</span>
+                            </button>
+                            <button class="quick-btn" data-query="احكيلي نكتة">
+                                <span class="quick-icon">😂</span>
+                                <span>نكتة</span>
+                            </button>
+                            <button class="quick-btn" data-query="ساعدني بالرياضيات">
+                                <span class="quick-icon">🔢</span>
+                                <span>رياضيات</span>
+                            </button>
+                            <button class="quick-btn" data-query="اكتبلي قصة">
+                                <span class="quick-icon">📖</span>
+                                <span>قصة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الرسائل -->
+                <div id="messages-container" class="hidden">
+                    <!-- الرسائل بتنحط هون -->
+                </div>
+            </div>
+
+            <!-- منطقة الإدخال -->
+            <div id="input-area">
+                <!-- منطقة المعاينة للملفات -->
+                <div id="preview-area" class="hidden">
+                    <div id="preview-content"></div>
+                    <button id="remove-file" class="remove-file-btn">✕</button>
+                </div>
+
+                <div class="input-wrapper">
+                    <div class="input-tools">
+                        <label for="file-upload" class="tool-btn" title="رفع صورة أو فيديو">
+                            📎
+                            <input type="file" id="file-upload" accept="image/*,video/*" hidden>
+                        </label>
+                        <button id="camera-btn" class="tool-btn" title="الكاميرا">📷</button>
+                    </div>
+
+                    <div class="text-input-container">
+                        <textarea
+                            id="user-input"
+                            placeholder="اكتب مساعد عثمان... اسأله أي شيء بدك إياه 🧠"
+                            rows="1"
+                        ></textarea>
+                    </div>
+
+                    <button id="send-btn" class="send-btn" disabled>
+                        <span class="send-icon">➤</span>
+                    </button>
+                </div>
+
+                <div class="input-footer">
+                    <span>خالي عثمان ممكن يغلط أحياناً. تحقق من المعلومات المهمة.</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة التكبير للصور -->
+    <div id="image-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">✕</button>
+            <img id="modal-image" src="" alt="">
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
